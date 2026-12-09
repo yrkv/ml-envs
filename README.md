@@ -7,11 +7,10 @@ Per-project, per-device `uv` environments kept separate from project code.
 Clone this repo into `<project>/.environments/` (add to project's `.gitignore`), then run from `<project>/`:
 
 ```bash
-# Scaffold (if missing), create .venv, and symlink <project>/.venv
-./.environments/scripts/setup.py <env>
-
-# Scaffold only (skip venv creation and symlink)
-./.environments/scripts/setup.py <env> --no-link
+# Scaffold (if missing)
+# `--link`: Create a venv and symlink `<project>/.venv`
+# `--envrc`: Add `UV_PROJECT` export to `.envrc` if not present
+./.environments/scripts/setup.py <env> --link --envrc
 ```
 
 ## Managing the venv
