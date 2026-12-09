@@ -1,0 +1,15 @@
+[project]
+name = "${PROJECT_NAME}-${ENV_LABEL}"
+version = "0.1.0"
+dependencies = [
+    "${PROJECT_NAME}",
+    "torch",
+]
+
+[tool.uv.sources]
+${PROJECT_NAME} = { path = "${PROJECT_RELPATH}", editable = true }
+torch = { index = "cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"

@@ -1,0 +1,18 @@
+[project]
+name = "${PROJECT_NAME}-${ENV_LABEL}"
+version = "0.1.0"
+dependencies = [
+    "${PROJECT_NAME}",
+    #"jax[rocm10-device-${ENV_LABEL}]",
+    #"torch[device-${ENV_LABEL}]",
+]
+
+[tool.uv.sources]
+${PROJECT_NAME} = { path = "${PROJECT_RELPATH}", editable = true }
+jax = { index = "rocm" }
+torch = { index = "rocm" }
+
+[[tool.uv.index]]
+name = "rocm"
+url = "https://nightly.repo.amd.com/rocm/whl-next/"
+#url = "https://stable.repo.amd.com/rocm/whl-next/"
