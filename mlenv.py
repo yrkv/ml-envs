@@ -6,7 +6,7 @@ PROFILES_DIR = Path(__file__).parent / "profiles"
 
 
 def declared_packages(pyproject: dict, groups: list[str]) -> set[str]:
-    deps = list(pyproject.get("project", {}).get("dependencies", []))
+    deps = pyproject.get("project", {}).get("dependencies", [])
     for g in groups:
         deps.extend(pyproject.get("dependency-groups", {}).get(g, []))
     return {
@@ -43,7 +43,7 @@ def cmd_sync(args: argparse.Namespace) -> None:
 
     pyproject = tomllib.loads(Path("pyproject.toml").read_text())
     profile = tomllib.loads((PROFILES_DIR / f"{profile_name}.toml").read_text())
-    frameworks = detect_frameworks(pyproject)
+    packages = declared_packages(pyproject, args.group)
 
     if args.clean and Path(".venv").exists():
         shutil.rmtree(".venv")
@@ -53,7 +53,7 @@ def cmd_sync(args: argparse.Namespace) -> None:
     cmd = ["uv", "pip", "install", "-e", "."]
     for g in args.group:
         cmd += ["--group", g]
-    cmd += build_backend_args(profile, frameworks)
+    cmd += build_uv_args(profile, packages)
 
     print("Running:", " ".join(cmd))
     subprocess.run(cmd, check=True)
@@ -78,3 +78,6 @@ def main() -> None:
         subprocess.run(["uv", "add", "--no-sync", *ns.packages], check=True)
         cmd_sync(argparse.Namespace(profile=None, group=[], clean=False))
 
+
+if __name__ == "__main__":
+    main()

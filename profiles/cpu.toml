@@ -1,0 +1,13 @@
+# index_strategy = "unsafe-best-match"
+
+[packages.torch]
+install = ["torch"]
+index = "https://download.pytorch.org/whl/cpu"
+prerelease = true
+
+#[packages.torchvision]
+#install = ["torchvision[device-gfx1151]"]
+#index = "https://nightly.repo.amd.com/rocm/whl-next/"
+#prerelease = true
+
+#index = "https://stable.repo.amd.com/rocm/whl-next/"
