@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "mlenv"
 version = "0.1.0"
@@ -5,4 +9,7 @@ requires-python = ">=3.11"
 
 [project.scripts]
 mlenv = "mlenv:main"
+
+[tool.setuptools]
+py-modules = ["mlenv"]
 
